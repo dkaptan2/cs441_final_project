@@ -336,6 +336,9 @@ export default function App() {
     return () => clearInterval(timer);
   }, [refresh]);
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+  useEffect(() => {
     if (!selected) return;
     setDetails({
       title: selected.title,
@@ -803,7 +806,7 @@ export default function App() {
                 </div>
                 {prediction ? (
                   <>
-                    <div className="prediction-hero">
+                    <div className="prediction-hero" aria-live="polite">
                       <span className="eyebrow">PREDICTED GENRE</span>
                       <h2>{prediction.genre}</h2>
                       <span className="prediction-score">
@@ -1090,12 +1093,17 @@ export default function App() {
                         <ArrowRight size={14} />
                       </button>
                     </div>
-                    <audio
-                      className="annotation-audio"
-                      src={selected.audio_url}
-                      controls
-                      preload="none"
-                    />
+                    <div className="annotation-excerpt">
+                      <Player
+                        key={selected.id}
+                        track={selected}
+                        spectrum={false}
+                      />
+                      <p className="small-copy">
+                        Label this excerpt: {time(selected.excerpt_start)}–
+                        {time(selected.excerpt_start + 30)}.
+                      </p>
+                    </div>
                     <form
                       className="details-form"
                       onSubmit={(event) => {

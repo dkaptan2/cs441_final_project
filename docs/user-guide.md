@@ -66,7 +66,7 @@ The setup script verifies the checkpoint in `artifacts/checkpoints/Cnn14.pth` an
 
 The course requires the team to collect and label its own test songs. A held-out FMA split, GTZAN, or another pre-labeled ML benchmark does not satisfy this.
 
-Candidate sources include your own recordings, recordings shared with permission by musicians you know, and permitted artist downloads from ordinary music catalogs or release pages. Jamendo and direct artist releases are possible starting points. Check each track's download and reuse terms; a public streaming page does not automatically permit downloading or redistributing its audio. Do not circumvent streaming-service protections.
+Candidate sources include your own recordings, recordings shared with permission by musicians you know, and permitted artist downloads from ordinary music catalogs or release pages. [Jamendo Music](https://www.jamendo.com/) and artist releases found through [Bandcamp Discover](https://bandcamp.com/discover) are possible starting points. Search a genre or related subgenre, listen to candidates, and use the artist's permitted download option. Check each track's download and reuse terms; a public streaming page does not automatically permit downloading or redistributing its audio. Do not circumvent streaming-service protections.
 
 Aim for **32 pilot songs (4 per genre)** and **160 final-test songs (20 per genre)**. Prefer different artists; if needed, cap at two songs per artist. Include varied examples rather than choosing only obvious songs. Avoid artists and recordings already in the FMA development collection. Source tags help you find candidates, but the team must listen and assign its own labels.
 
@@ -81,6 +81,8 @@ Supported labels: Electronic, Experimental, Folk, Hip-Hop, Instrumental, Interna
 3. Have your teammate independently repeat this under their own name. Their label is hidden in the labeling view until you save yours. This is a workflow aid, not authenticated user accounts.
 4. Matching labels become the final label. If they disagree, discuss the excerpt together and save the agreed label. If no single label is defensible, keep the song outside the primary single-label test and record why.
 5. Export the CSV manifest. Keep the original individual annotations and disagreements as evidence for the report.
+
+Use one master collection for the team. The two annotator names are local roles, not online accounts; Git shares the program but does not synchronize your songs, labels, or trained models. Both people can label independently in the same app, or record their own labels separately and enter those human-assigned labels into the master collection. Keep the original annotation records. **Annotation history JSON** exports the complete audit trail; **Export CSV** gives the current labels. If moving the master collection to another computer, close the app and copy `data/uploads/` and `data/manifests/library.json` together, with the appropriate permission to share the audio. Do not overwrite a teammate's independently edited collection.
 
 Important boundaries: Instrumental does not mean every song without singing; International does not mean every non-English song; Experimental is not a catch-all for unfamiliar music. Establish examples and exclusions during the pilot, before seeing test predictions. Changing an excerpt clears its annotations because it changes the audio being labeled.
 

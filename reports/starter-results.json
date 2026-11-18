@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-18",
+  "dataset": "FMA-small; 50 songs per genre; 400 songs total",
+  "split": "Artist-disjoint; fixed split seed 42",
+  "same_split_verified": true,
+  "external_test_evaluated": false,
+  "models": [
+    {
+      "model": "KNN \u00b7 acoustic features",
+      "kind": "knn",
+      "train_count": 319,
+      "validation_count": 81,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.3005658320174449,
+      "features": 133,
+      "seed": 42,
+      "config": {
+        "limit_per_class": 50,
+        "neighbors": 5,
+        "hidden_units": 128,
+        "epochs": 60
+      },
+      "excluded_count": 0,
+      "job_seconds": 160.78
+    },
+    {
+      "model": "MLP \u00b7 acoustic features",
+      "kind": "manual_mlp",
+      "train_count": 319,
+      "validation_count": 81,
+      "accuracy": 0.43209876543209874,
+      "macro_f1": 0.42531805468876405,
+      "features": 133,
+      "seed": 42,
+      "config": {
+        "limit_per_class": 50,
+        "neighbors": 5,
+        "hidden_units": 128,
+        "epochs": 60
+      },
+      "excluded_count": 0,
+      "job_seconds": 11.43
+    },
+    {
+      "model": "MLP \u00b7 pretrained audio",
+      "kind": "embedding_mlp",
+      "train_count": 319,
+      "validation_count": 81,
+      "accuracy": 0.5802469135802469,
+      "macro_f1": 0.5840985514238981,
+      "features": 2048,
+      "seed": 42,
+      "config": {
+        "limit_per_class": 50,
+        "neighbors": 5,
+        "hidden_units": 128,
+        "epochs": 60
+      },
+      "excluded_count": 0,
+      "job_seconds": 803.93
+    }
+  ]
+}

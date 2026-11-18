@@ -6,6 +6,8 @@ Genre Studio is a local music workspace for **Electronic, Experimental, Folk, Hi
 
 The React interface and Python API run together at `http://127.0.0.1:8000`. Training data, uploaded recordings, and trained models stay on your computer. A fresh clone requires setup and training; the interface never substitutes illustrative scores for real predictions.
 
+![Genre Studio with a real model prediction](docs/assets/studio.png)
+
 ## Start on Windows
 
 Install Python 3.11, Node.js 22.12+ (24 recommended), and Git. From this folder:
@@ -28,6 +30,7 @@ Use **Experiments** to train KNN and MLP with the same sample size. **Song libra
 - [User guide](docs/user-guide.md): setup, using the app, dependencies, song sources, labeling, and evaluation.
 - [Labeling guide](docs/labeling-guide.md): definitions and ambiguity rules to refine during the pilot.
 - [Implementation status](docs/implementation-status.md): what v1 implements and what remains for the team.
+- [Starter experiment results](reports/starter-results.md): measured comparison on the same 400-song development sample.
 
 - [Implementation plan](docs/implementation-plan.md): scope, datasets, models, evaluation, milestones, and report requirements.
 - [Local demo design](docs/demo-design.md): interface, interactions, architecture, and delivery order.
