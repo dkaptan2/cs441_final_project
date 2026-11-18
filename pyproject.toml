@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genre-studio"
+version = "0.1.0"
+description = "Local music genre classification and experiment workspace for CS 441"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy>=1.26,<3", "pandas>=2.2,<3", "scipy>=1.13,<2",
+  "scikit-learn>=1.5,<2", "librosa>=0.10.2,<0.12", "soundfile>=0.12,<0.14",
+  "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18,<1",
+  "matplotlib>=3.9,<4", "httpx>=0.27,<1", "joblib>=1.4,<2", "threadpoolctl>=3.5,<4"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+embeddings = ["torch>=2.5,<3", "panns-inference==0.1.1"]
+
+[project.scripts]
+genre-studio = "genre_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

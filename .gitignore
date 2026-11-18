@@ -1,0 +1,37 @@
+# Local environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Audio, model caches, and local app state
+data/raw/
+data/features/
+data/uploads/
+artifacts/checkpoints/
+artifacts/jobs/
+artifacts/models/
+artifacts/runs/
+artifacts/evaluation-freeze.json
+data/manifests/library.json
+data/manifests/fma-*.csv
+*.egg-info/
+*.tsbuildinfo
+*.pth
+*.pt
+*.joblib
+*.sqlite
+*.sqlite3
+
+# Frontend and temporary outputs
+node_modules/
+web/dist/
+tmp/
+*.log
