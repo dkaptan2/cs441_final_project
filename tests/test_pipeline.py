@@ -7,6 +7,7 @@ import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.dummy import DummyClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -169,3 +170,45 @@ def test_concurrent_progress_readers_never_see_partial_json(tmp_path):
         futures = [pool.submit(writer), pool.submit(reader)]
         for future in futures:
             future.result()
+
+
+def frozen_fixture(monkeypatch):
+    """Artificial engineering records; never included in project data or results."""
+    from genre_detector.storage import write_json
+    model_ids = [f"00000000-0000-0000-0000-{index:012d}" for index in (1, 2)]
+    pipeline = Pipeline([("scale", StandardScaler()), ("classifier", DummyClassifier(strategy="prior"))]).fit(np.zeros((8, 133)), config.GENRES)
+    for model_id in model_ids:
+        folder = config.ARTIFACTS / "models" / model_id
+        folder.mkdir()
+        joblib.dump({"pipeline": pipeline, "representation": "manual", "feature_version": config.FEATURE_VERSION}, folder / "model.joblib")
+        write_json(folder / "metadata.json", {"name": "Artificial engineering model"})
+        pd.DataFrame({"artist": ["development-only artist"]}).to_csv(folder / "split.csv", index=False)
+    for index, genre in enumerate(config.GENRES):
+        path = config.UPLOADS / f"engineering-{index}.wav"
+        # A distinct file checksum for each artificial fixture.
+        values = np.sin(np.arange(30 * 8000) * (index + 1) / 100) * 0.1
+        sf.write(path, values, 8000)
+        library.save_record({"id": str(index), "stored_filename": path.name, "split": "test", "artist": f"engineering artist {index // 2}", "source": "Synthetic engineering fixture, not project evaluation", "checksum": audio.checksum(path), "excerpt_start": 0, "prediction_history": [], "annotations": {person: {"genre": genre} for person in library.ANNOTATORS}})
+    monkeypatch.setattr(features, "handcrafted", lambda _: (np.zeros(133), {}))
+    return model_ids
+
+
+def test_frozen_evaluation_runs_and_rejects_later_label_edits(monkeypatch):
+    model_ids = frozen_fixture(monkeypatch)
+    frozen = evaluate.freeze(model_ids)
+    assert frozen["song_count"] == 8
+    with pytest.raises(ValueError, match="frozen"):
+        library.annotate("0", "deniz", "Rock", "Must not change a frozen label")
+    result = evaluate.evaluate()
+    assert all(metric["count"] == 8 for metric in result["metrics"].values())
+    assert all(metric["accuracy"] == 0.125 for metric in result["metrics"].values())
+    assert result["comparison"]["accuracy_difference_95ci"] == [0, 0]
+    assert (config.ARTIFACTS / "runs" / f"{result['id']}.json").exists()
+
+
+def test_frozen_evaluation_rejects_changed_model_artifact(monkeypatch):
+    model_ids = frozen_fixture(monkeypatch)
+    evaluate.freeze(model_ids)
+    (config.ARTIFACTS / "models" / model_ids[0] / "model.joblib").write_bytes(b"changed engineering artifact")
+    with pytest.raises(ValueError, match="model artifact changed"):
+        evaluate.evaluate()

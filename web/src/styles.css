@@ -1202,6 +1202,8 @@ h1 {
 }
 .details-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 15px;
   margin-top: 20px;
 }
@@ -1212,6 +1214,12 @@ h1 {
   gap: 8px;
   font-size: 11px;
   color: #aab2c5;
+  min-width: 0;
+}
+.details-form input,
+.details-form select,
+.details-form textarea {
+  width: 100%;
 }
 .details-form .button {
   justify-self: start;
