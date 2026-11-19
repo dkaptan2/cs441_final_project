@@ -65,6 +65,8 @@ The setup script verifies the checkpoint in `artifacts/checkpoints/Cnn14.pth` an
 
 ## 4. Find songs for your own evaluation
 
+Start with the [160 mainstream song candidates](test-song-candidates.md) for recording links. Use the [shuffled listening order](test-song-listening-order.md) when assigning your own labels. The final test songs can stay fixed while you tune on FMA.
+
 The course requires the team to collect and label its own test songs. A held-out FMA split, GTZAN, or another pre-labeled ML benchmark does not satisfy this.
 
 Candidate sources include your own recordings, recordings shared with permission by musicians you know, and permitted artist downloads from ordinary music catalogs or release pages. [Jamendo Music](https://www.jamendo.com/) and artist releases found through [Bandcamp Discover](https://bandcamp.com/discover) are possible starting points. Search a genre or related subgenre, listen to candidates, and use the artist's permitted download option. Check each track's download and reuse terms; a public streaming page does not automatically permit downloading or redistributing its audio. Do not circumvent streaming-service protections.

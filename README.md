@@ -31,6 +31,7 @@ Use **Experiments** to train KNN and MLP with the same sample size. **Song libra
 ## Documentation
 
 - [User guide](docs/user-guide.md): setup, using the app, dependencies, song sources, labeling, and evaluation.
+- [160 song candidates](docs/test-song-candidates.md) for the team's own collection, with recording links and a [shuffled listening list](docs/test-song-listening-order.md).
 - [Labeling guide](docs/labeling-guide.md): definitions and ambiguity rules to refine during the pilot.
 - [Implementation status](docs/implementation-status.md): what v1 implements and what remains for the team.
 - [Starter experiment results](reports/starter-results.md): measured comparison on the same 400-song development sample.
