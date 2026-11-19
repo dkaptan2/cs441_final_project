@@ -10,14 +10,17 @@ The React interface and Python API run together at `http://127.0.0.1:8000`. Trai
 
 ## Start on Windows
 
-Install Python 3.11, Node.js 22.12+ (24 recommended), and Git. From this folder:
+For everyday use, open PowerShell in this repository folder and run:
 
 ```powershell
-.\scripts\setup.ps1
 .\Start-GenreStudio.ps1
 ```
 
-Then open `http://127.0.0.1:8000`. To download the FMA training data:
+Open [Genre Studio](http://127.0.0.1:8000). Keep PowerShell open while using the app. Press Ctrl+C there to stop it. After restarting Windows, run the same command again. Your saved songs and models are available across restarts.
+
+On the project computer, try **Studio → Recently added → Food** (AWOL), select **MLP · pretrained audio**, click **Detect genre**, then **Compare models**. To try your own song, choose **Browse audio**.
+
+For a fresh clone, install Python 3.11, Node.js 22.12+ (24 recommended), and Git. Run `.\scripts\setup.ps1` once before using the launcher. To download the FMA training data:
 
 ```powershell
 .venv/Scripts/python.exe scripts/download_fma.py all

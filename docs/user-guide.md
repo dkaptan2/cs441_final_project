@@ -1,19 +1,20 @@
 # Genre Studio: quick user guide
 
-## 1. Install and start
+## 1. Start the demo
 
-Requirements: Python 3.11, Node.js 22.12+ (24 recommended), Git, a modern browser, and enough storage for FMA. A GPU is optional. The application uses a local Python environment and does not require paid APIs.
-
-In PowerShell, from the repository folder:
+For everyday use, open PowerShell in your repository folder and run:
 
 ```powershell
-.\scripts\setup.ps1
 .\Start-GenreStudio.ps1
 ```
 
-Open http://127.0.0.1:8000. Keep the terminal running; Ctrl+C stops the app. If port 8000 is occupied, use `./Start-GenreStudio.ps1 -Port 8001`.
+Open [Genre Studio](http://127.0.0.1:8000). Keep that terminal open while you use the app. Press Ctrl+C in it to stop the server. If you only closed the browser, reopen the link. After stopping the server or restarting Windows, run the launcher again. The app loads the songs, labels, and models saved on this computer.
 
-If PowerShell prevents running a script, use these equivalent commands directly:
+If PowerShell blocks the launcher on a machine already set up, run `.\.venv\Scripts\python.exe -m genre_detector.cli serve` from the same folder. If a different application uses port 8000, run `.\Start-GenreStudio.ps1 -Port 8001` and open [port 8001](http://127.0.0.1:8001).
+
+**First-time setup on a new computer.** Install Python 3.11, Node.js 22.12+ (24 recommended), and Git. Run `.\scripts\setup.ps1` once from the repository folder, then use the launcher above. Section 3 covers downloading the training data and creating the first model. A GPU is optional.
+
+If PowerShell blocks the first-time setup script, use the following commands:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -30,11 +31,11 @@ On macOS/Linux, create a Python 3.11 virtual environment and substitute `.venv/b
 
 ## 2. Use the studio
 
-1. In **Studio**, drop a WAV, MP3, or FLAC file, or choose **Browse audio**. Use 30 seconds to 20 minutes of audio, under 100 MB.
+1. On the project computer, open **Studio → Recently added → Food** to try the saved AWOL demo track. For your own recording, use **Browse audio** (or **Change track** if one is open). Choose a WAV, MP3, or FLAC file, 30 seconds to 20 minutes long, up to 100 MB.
 2. Play the selected 30-second excerpt and switch between waveform and spectrogram. The default excerpt is centered in a longer song.
 3. Review estimated tempo, spectral centroid (a rough indication of brightness), and RMS level (average signal energy, not LUFS).
-4. Choose a trained model and click **Detect genre**. The ranked scores describe the model's preference among the eight supported genres; they are not calibrated certainty.
-5. Use **Compare** to analyze the same excerpt with the newest saved model from each family.
+4. Choose **MLP · pretrained audio** on the project computer, or another trained model, then click **Detect genre**. The scores rank the eight genres for this excerpt.
+5. Click **Compare models** below the prediction to see the latest KNN, acoustic MLP, and pretrained-feature MLP results side by side when installed. You can also choose **Compare → Compare now** with a track loaded.
 
 The app starts with no trained model on a fresh clone. Playback and feature exploration still work. Train a model using the next section before expecting predictions. Invalid or silent recordings produce an error instead of a fabricated result. Test songs reserved for final evaluation cannot be used for ordinary predictions.
 
