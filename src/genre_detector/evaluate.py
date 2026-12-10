@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -83,6 +84,12 @@ def paired_intervals(truth: list[str], first: list[str], second: list[str], arti
     return {"accuracy_difference_95ci": intervals[:, 0].tolist(), "macro_f1_difference_95ci": intervals[:, 1].tolist(), "direction": "second minus first", "resamples": resamples, "resampling_unit": "artist"}
 
 
+def model_intervals(truth: list[str], predicted: list[str], artists: list[str], resamples: int = 10000, seed: int = 42) -> dict:
+    # A model that always fails scores 0, so the paired difference is this model's own score.
+    result = paired_intervals(truth, ["Prediction failed"] * len(truth), predicted, artists, resamples, seed)
+    return {"accuracy_95ci": result["accuracy_difference_95ci"], "macro_f1_95ci": result["macro_f1_difference_95ci"]}
+
+
 def evaluate(progress=lambda message, fraction: None) -> dict:
     frozen = read_json(ARTIFACTS / "evaluation-freeze.json")
     if frozen is None:
@@ -115,12 +122,17 @@ def evaluate(progress=lambda message, fraction: None) -> dict:
                 predictions[model_id].append({"genre": "Prediction failed", "error": str(error)})
                 failures.append({"song_id": row["id"], "model_id": model_id, "error": str(error)})
     truth = [row["label"] for row in rows]
-    scores = {model_id: models.metrics(truth, [item["genre"] for item in output]) for model_id, output in predictions.items()}
-    first, second = list(predictions)[:2]
-    progress("Computing paired artist-bootstrap intervals", 0.95)
-    comparison = paired_intervals(truth, [item["genre"] for item in predictions[first]], [item["genre"] for item in predictions[second]], [row["artist"] for row in rows])
-    comparison.update(first_model=first, second_model=second)
-    result = {"id": str(uuid.uuid4()), "created_at": now(), "split": "external_test", "manifest": rows, "metrics": scores, "predictions": predictions, "comparison": comparison, "failures": failures, "frozen_at": frozen["created_at"]}
+    artists = [row["artist"] for row in rows]
+    genres = {model_id: [item["genre"] for item in output] for model_id, output in predictions.items()}
+    progress("Computing artist-bootstrap intervals", 0.95)
+    scores = {model_id: {**models.metrics(truth, predicted), **model_intervals(truth, predicted, artists)} for model_id, predicted in genres.items()}
+    pairwise = []
+    for first, second in combinations(genres, 2):
+        pair = paired_intervals(truth, genres[first], genres[second], artists)
+        pair.update(first_model=first, second_model=second)
+        pairwise.append(pair)
+    comparison = pairwise[0]
+    result = {"id": str(uuid.uuid4()), "created_at": now(), "split": "external_test", "manifest": rows, "metrics": scores, "predictions": predictions, "comparison": comparison, "pairwise": pairwise, "failures": failures, "frozen_at": frozen["created_at"]}
     write_json(ARTIFACTS / "runs" / f"{result['id']}.json", result)
     progress("Final evaluation saved", 1)
     return result

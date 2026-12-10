@@ -26,7 +26,7 @@ For a fresh clone, install Python 3.11, Node.js 22.12+ (24 recommended), and Git
 .venv/Scripts/python.exe scripts/download_fma.py all
 ```
 
-Use **Experiments** to train KNN and MLP with the same sample size. **Song library** supports collection notes and independent labels from both teammates. Final evaluation requires a separately collected and labeled test set; FMA validation results do not satisfy that course requirement.
+Use **Experiments** to train KNN and MLP with the same sample size. **Song library** supports collection notes and independent labels from both teammates. Final evaluation requires a separately collected and labeled test set; FMA validation results do not satisfy that course requirement. The `import-songs`, `export-excerpts`, `import-labels` and `agreement` commands handle the whole test set at once; see the user guide.
 
 ## Documentation
 

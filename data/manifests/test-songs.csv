@@ -1,0 +1,161 @@
+id,genre_group,collector,core,artist,title
+S001,Instrumental,Alp,yes,Ryuichi Sakamoto,Merry Christmas Mr. Lawrence
+S002,Electronic,Alp,yes,Jeff Mills,The Bells
+S003,Instrumental,Deniz,yes,Joe Hisaishi,One Summer's Day
+S004,Rock,Deniz,yes,The Rolling Stones,Gimme Shelter (Mono)
+S005,Rock,Deniz,yes,Arctic Monkeys,Do I Wanna Know?
+S006,International,Deniz,yes,Toots & The Maytals,Pressure Drop
+S007,Experimental,Alp,yes,Pierre Schaeffer,Étude aux chemins de fer
+S008,Pop,Deniz,yes,Madonna,Like a Prayer
+S009,Rock,Deniz,no,The Strokes,Reptilia
+S010,Pop,Deniz,no,Olivia Rodrigo,drivers license
+S011,International,Alp,no,Vicente Fernández,Volver Volver
+S012,Instrumental,Deniz,yes,Trent Reznor and Atticus Ross,Hand Covers Bruise
+S013,Electronic,Deniz,yes,Kraftwerk,The Robots
+S014,Folk,Deniz,yes,The Kingston Trio,Tom Dooley
+S015,Folk,Alp,yes,Woody Guthrie,This Land Is Your Land
+S016,Electronic,Deniz,no,Justice,Genesis
+S017,International,Deniz,no,Héctor Lavoe,El Cantante
+S018,Folk,Deniz,yes,Joni Mitchell,"Both Sides, Now"
+S019,International,Alp,yes,Bob Marley & The Wailers,Three Little Birds
+S020,Electronic,Alp,no,The Orb,Little Fluffy Clouds
+S021,Rock,Alp,yes,Green Day,Basket Case
+S022,International,Deniz,no,Carlos Vives,La Gota Fría
+S023,Folk,Alp,no,Iron & Wine,Naked As We Came
+S024,International,Deniz,yes,A.R. Rahman,"Jai Ho (feat. Sukhwinder Singh, Tanvi Shah & Mahalakshmi Iyer)"
+S025,Experimental,Deniz,yes,Oneohtrix Point Never,Sticky Drama
+S026,Folk,Deniz,no,John Prine,Angel From Montgomery
+S027,Rock,Alp,no,Queen,Don't Stop Me Now
+S028,Folk,Alp,yes,Bob Dylan,The Times They Are A-Changin'
+S029,Pop,Alp,yes,Michael Jackson,Billie Jean
+S030,Instrumental,Deniz,no,Justin Hurwitz,Mia & Sebastian's Theme
+S031,Hip-Hop,Deniz,no,LL COOL J,Mama Said Knock You Out
+S032,Folk,Alp,no,Gordon Lightfoot,If You Could Read My Mind
+S033,Electronic,Alp,no,Fatboy Slim,"Right Here, Right Now"
+S034,Experimental,Alp,no,Lou Reed,"Metal Machine Music, Pt. 1"
+S035,Instrumental,Alp,no,George Winston,Thanksgiving
+S036,Rock,Deniz,no,Soundgarden,Black Hole Sun
+S037,Folk,Alp,yes,Nick Drake,Pink Moon
+S038,Hip-Hop,Alp,yes,Nujabes,Aruarian Dance
+S039,Rock,Alp,no,The Killers,Mr. Brightside
+S040,Rock,Alp,no,Foo Fighters,Everlong
+S041,International,Alp,no,Gipsy Kings,Bamboleo
+S042,Electronic,Deniz,yes,Underworld,Two Months Off
+S043,Experimental,Alp,no,Arca,Mutant
+S044,International,Deniz,no,Ali Farka Touré & Ry Cooder,Ai Du
+S045,Experimental,Alp,yes,Aphex Twin,Gwarek2
+S046,International,Alp,yes,Fela Kuti,Water No Get Enemy
+S047,International,Deniz,no,Cesária Évora,Sodade
+S048,Instrumental,Deniz,no,Alan Silvestri,Forrest Gump Suite
+S049,Hip-Hop,Alp,no,The Notorious B.I.G.,Juicy
+S050,Experimental,Deniz,no,Sonic Youth,Providence
+S051,Electronic,Alp,no,Faithless,Insomnia
+S052,Hip-Hop,Alp,no,Eminem,Lose Yourself
+S053,Experimental,Alp,yes,Steve Reich,Come Out
+S054,International,Alp,no,Youssou N'Dour,Birima
+S055,Instrumental,Alp,no,Hans Zimmer,Time
+S056,Electronic,Deniz,no,Disclosure,When A Fire Starts To Burn
+S057,Instrumental,Deniz,yes,Ennio Morricone,Gabriel's Oboe
+S058,Folk,Deniz,no,"Peter, Paul and Mary","Puff, the Magic Dragon"
+S059,Instrumental,Deniz,no,Yiruma,River Flows In You
+S060,Pop,Alp,no,Sabrina Carpenter,Espresso
+S061,Pop,Deniz,yes,Lorde,Royals
+S062,Instrumental,Alp,no,Vangelis,Chariots of Fire (Titles)
+S063,Pop,Alp,yes,Dua Lipa,Levitating
+S064,Rock,Alp,no,The Cranberries,Zombie (original 1994 version)
+S065,Pop,Deniz,yes,The Weeknd,Blinding Lights
+S066,Instrumental,Alp,no,Yann Tiersen,"Comptine d'un autre été, l'après-midi"
+S067,Rock,Deniz,yes,AC/DC,Back In Black
+S068,Experimental,Deniz,no,Edgard Varèse,Poème électronique
+S069,Instrumental,Deniz,no,Michael Giacchino,Married Life
+S070,Hip-Hop,Alp,no,Travis Scott,SICKO MODE
+S071,Folk,Deniz,no,The Lumineers,Ho Hey
+S072,Rock,Deniz,no,Pearl Jam,Alive
+S073,Experimental,Deniz,yes,Pink Floyd,Several Species of Small Furry Animals Gathered Together In a Cave and Grooving with a Pict
+S074,Instrumental,Alp,yes,Gustavo Santaolalla,The Last of Us
+S075,Rock,Alp,yes,Nirvana,Smells Like Teen Spirit
+S076,Folk,Deniz,yes,Bon Iver,Skinny Love
+S077,Folk,Deniz,no,Joan Baez,Diamonds And Rust
+S078,Instrumental,Alp,yes,John Williams,The Imperial March (Darth Vader's Theme)
+S079,International,Alp,yes,Khaled,Didi
+S080,International,Deniz,yes,João Gilberto,Chega de Saudade
+S081,Pop,Alp,yes,ABBA,Dancing Queen
+S082,Rock,Deniz,yes,Heart,Barracuda
+S083,Folk,Alp,no,Leonard Cohen,Suzanne
+S084,Rock,Deniz,no,Guns N' Roses,Sweet Child O' Mine
+S085,Pop,Deniz,no,Chappell Roan,"Good Luck, Babe!"
+S086,Pop,Deniz,yes,Billie Eilish,bad guy
+S087,Experimental,Deniz,yes,Diamanda Galás,Wild Women with Steak Knives
+S088,International,Deniz,yes,Buena Vista Social Club,Chan Chan
+S089,Hip-Hop,Deniz,no,J. Cole,No Role Modelz
+S090,Electronic,Deniz,no,Eric Prydz,Pjanoo (Club Mix)
+S091,Instrumental,Alp,yes,Brian Eno,An Ending (Ascent)
+S092,Electronic,Alp,no,deadmau5,Strobe
+S093,Electronic,Alp,yes,Bicep,Glue
+S094,Experimental,Deniz,no,The Mothers of Invention,The Chrome Plated Megaphone of Destiny
+S095,Folk,Alp,no,Rhiannon Giddens,At the Purchaser's Option
+S096,Electronic,Deniz,no,The Crystal Method,Busy Child
+S097,Hip-Hop,Deniz,yes,Outkast,Ms. Jackson
+S098,Pop,Deniz,yes,Whitney Houston,I Wanna Dance with Somebody (Who Loves Me)
+S099,Hip-Hop,Alp,no,Megan Thee Stallion,Savage
+S100,Pop,Deniz,no,Beyoncé,Single Ladies (Put a Ring on It)
+S101,Pop,Alp,no,Ariana Grande,Into You
+S102,Experimental,Alp,no,Björk,Ancestors
+S103,Experimental,Alp,yes,The Beatles,Revolution 9
+S104,Rock,Alp,yes,Fleetwood Mac,Go Your Own Way
+S105,Pop,Alp,no,Lady Gaga,Bad Romance
+S106,Hip-Hop,Deniz,no,JAY-Z,99 Problems
+S107,Rock,Deniz,no,Paramore,Misery Business
+S108,International,Alp,no,The Chieftains,The Foggy Dew
+S109,Instrumental,Deniz,yes,C418,Sweden
+S110,Folk,Alp,no,Townes Van Zandt,Poncho & Lefty
+S111,Electronic,Alp,yes,Skrillex,Scary Monsters and Nice Sprites
+S112,Rock,Alp,yes,The White Stripes,Seven Nation Army
+S113,Hip-Hop,Deniz,yes,Missy Elliott,Get Ur Freak On
+S114,Pop,Alp,no,Carly Rae Jepsen,Call Me Maybe
+S115,Instrumental,Alp,no,Thomas Newman,American Beauty
+S116,Folk,Alp,yes,Simon & Garfunkel,Scarborough Fair / Canticle
+S117,Hip-Hop,Deniz,no,Cardi B,Bodak Yellow
+S118,Rock,Alp,no,Metallica,Enter Sandman
+S119,Electronic,Deniz,yes,Darude,Sandstorm
+S120,Instrumental,Deniz,no,Max Richter,On The Nature Of Daylight
+S121,Folk,Deniz,yes,Fairport Convention,Matty Groves
+S122,Hip-Hop,Deniz,yes,Dr. Dre,Still D.R.E. (feat. Snoop Dogg)
+S123,Electronic,Deniz,no,Swedish House Mafia,Greyhound
+S124,International,Deniz,yes,Miriam Makeba,Pata Pata
+S125,Hip-Hop,Deniz,no,Future,Mask Off
+S126,Pop,Alp,yes,Britney Spears,Toxic
+S127,Hip-Hop,Alp,yes,Lauryn Hill,Doo Wop (That Thing)
+S128,Experimental,Deniz,no,Animal Collective,Visiting Friends
+S129,Electronic,Alp,yes,Robert Miles,Children (Dream Version)
+S130,Folk,Deniz,no,Cat Stevens,Father and Son
+S131,Hip-Hop,Alp,yes,Nas,N.Y. State of Mind
+S132,Experimental,Alp,no,Scott Walker,Clara
+S133,Rock,Alp,yes,Led Zeppelin,Black Dog
+S134,Electronic,Deniz,yes,Jamie xx,Gosh
+S135,Hip-Hop,Deniz,yes,Wu-Tang Clan,C.R.E.A.M. (Cash Rules Everything Around Me)
+S136,Pop,Alp,no,BLACKPINK,As If It's Your Last
+S137,Experimental,Deniz,no,Kate Bush,Waking the Witch
+S138,Electronic,Deniz,yes,Avicii,Levels
+S139,Pop,Deniz,no,Harry Styles,As It Was
+S140,Instrumental,Deniz,yes,Yanni,One Man's Dream
+S141,Hip-Hop,Alp,yes,Kendrick Lamar,HUMBLE.
+S142,Experimental,Deniz,yes,Karlheinz Stockhausen,Gesang der Jünglinge
+S143,Electronic,Alp,no,Pendulum,Watercolour
+S144,Hip-Hop,Alp,yes,Run-DMC,It's Tricky
+S145,International,Deniz,no,Angélique Kidjo,Agolo
+S146,Experimental,Alp,no,The Residents,Constantinople
+S147,Instrumental,Alp,yes,Ludovico Einaudi,Nuvole Bianche
+S148,Pop,Deniz,no,Katy Perry,Teenage Dream
+S149,Experimental,Alp,yes,Laurie Anderson,O Superman
+S150,Hip-Hop,Alp,no,A Tribe Called Quest,Can I Kick It?
+S151,International,Alp,no,Juan Luis Guerra 4.40,Ojalá Que Llueva Cafe
+S152,Electronic,Alp,yes,Daft Punk,Around the World
+S153,Hip-Hop,Deniz,yes,"Tyler, The Creator",Yonkers
+S154,International,Alp,yes,Nusrat Fateh Ali Khan,Mustt Mustt
+S155,Folk,Alp,yes,Fleet Foxes,White Winter Hymnal
+S156,Pop,Alp,yes,Taylor Swift,Blank Space
+S157,Experimental,Deniz,yes,Einstürzende Neubauten,Armenia
+S158,Rock,Deniz,yes,Rage Against the Machine,Killing In the Name
+S159,International,Alp,yes,Celia Cruz,La Vida Es Un Carnaval
+S160,Folk,Deniz,yes,Tracy Chapman,Fast Car

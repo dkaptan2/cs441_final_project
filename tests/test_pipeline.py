@@ -202,7 +202,9 @@ def test_frozen_evaluation_runs_and_rejects_later_label_edits(monkeypatch):
     result = evaluate.evaluate()
     assert all(metric["count"] == 8 for metric in result["metrics"].values())
     assert all(metric["accuracy"] == 0.125 for metric in result["metrics"].values())
+    assert all(len(metric["accuracy_95ci"]) == 2 for metric in result["metrics"].values())
     assert result["comparison"]["accuracy_difference_95ci"] == [0, 0]
+    assert len(result["pairwise"]) == 1
     assert (config.ARTIFACTS / "runs" / f"{result['id']}.json").exists()
 
 
@@ -212,3 +214,49 @@ def test_frozen_evaluation_rejects_changed_model_artifact(monkeypatch):
     (config.ARTIFACTS / "models" / model_ids[0] / "model.joblib").write_bytes(b"changed engineering artifact")
     with pytest.raises(ValueError, match="model artifact changed"):
         evaluate.evaluate()
+
+
+def test_batch_import_labeling_and_agreement(tmp_path):
+    from genre_detector import batch
+    songs = tmp_path / "songs.csv"
+    pd.DataFrame({"id": ["S001", "S002"], "genre_group": ["Rock", "Pop"], "collector": ["Alp", "Deniz"], "artist": ["Artist one", "Artist two"], "title": ["Song one", "Song two"]}).to_csv(songs, index=False)
+    folder = tmp_path / "downloads"
+    folder.mkdir()
+    times = np.arange(16000 * 31) / 16000
+    for name, frequency in (("S001 Artist one - Song one.wav", 220), ("s002.wav", 330), ("untitled.wav", 440)):
+        sf.write(folder / name, 0.2 * np.sin(2 * np.pi * frequency * times), 16000)
+    result = batch.import_songs(folder, songs_csv=songs)
+    assert result["added"] == ["S001", "S002"]
+    assert len(result["skipped"]) == 1
+    assert batch.import_songs(folder, songs_csv=songs)["added"] == []
+    record = batch.test_records()["S002"]
+    assert (record["title"], record["artist"], record["split"]) == ("S002 Song two", "Artist two", "test")
+    excerpts = tmp_path / "excerpts"
+    assert batch.export_excerpts(excerpts) == 2
+    assert (excerpts / "S001.mp3").exists()
+    assert list(pd.read_csv(excerpts / "labels-template.csv").song) == ["S001", "S002"]
+    pd.DataFrame({"song": ["S001"], "genre": ["Jazz"]}).to_csv(tmp_path / "bad.csv", index=False)
+    with pytest.raises(ValueError, match="Nothing was imported"):
+        batch.import_labels(tmp_path / "bad.csv", "alp")
+    pd.DataFrame({"song": ["S001", "S002"], "genre": ["Rock", "Pop"]}).to_csv(tmp_path / "deniz.csv", index=False)
+    pd.DataFrame({"song": ["S001", "s002"], "genre": ["rock", "electronic"], "notes": ["", "synth hook"]}).to_csv(tmp_path / "alp.csv", index=False)
+    assert batch.import_labels(tmp_path / "deniz.csv", "deniz") == 2
+    batch.import_labels(tmp_path / "alp.csv", "alp")
+    summary = batch.agreement()
+    assert (summary["labeled_by_both"], summary["percent_agreement"]) == (2, 50.0)
+    assert summary["disagreements"] == ["S002: Deniz Pop, Alp Electronic, unresolved"]
+    pd.DataFrame({"song": ["S002"], "genre": ["Pop"]}).to_csv(tmp_path / "final.csv", index=False)
+    batch.import_labels(tmp_path / "final.csv", "final")
+    assert library.final_label(batch.test_records()["S002"]) == "Pop"
+    assert batch.agreement()["disagreements"] == ["S002: Deniz Pop, Alp Electronic, final Pop"]
+
+
+def test_fma_overlap_ignores_case_and_accents(tmp_path):
+    from genre_detector import batch
+    root = config.DATA / "raw" / "fma_metadata"
+    root.mkdir(parents=True)
+    columns = pd.MultiIndex.from_tuples([("set", "subset"), ("artist", "name")])
+    pd.DataFrame([["small", "edgard varese"], ["large", "Pearl Jam"]], columns=columns, index=[1, 2]).to_csv(root / "tracks.csv")
+    songs = tmp_path / "songs.csv"
+    pd.DataFrame({"id": ["S068", "S072"], "artist": ["Edgard Varèse", "Pearl Jam"], "title": ["a", "b"]}).to_csv(songs, index=False)
+    assert batch.fma_overlap(songs) == ["S068 Edgard Varèse"]

@@ -18,6 +18,16 @@ def main():
     predict.add_argument("file", type=Path)
     predict.add_argument("--model", required=True)
     commands.add_parser("models", help="List trained models")
+    songs = commands.add_parser("import-songs", help="Add a folder of final-test audio named by song number")
+    songs.add_argument("folder", type=Path)
+    songs.add_argument("--source", default=None, help="Provenance note saved with every imported song")
+    excerpts = commands.add_parser("export-excerpts", help="Write each final-test excerpt as S###.mp3 and a blank label sheet")
+    excerpts.add_argument("folder", type=Path)
+    labels = commands.add_parser("import-labels", help="Load one annotator's label sheet, or final labels for disagreements")
+    labels.add_argument("file", type=Path)
+    labels.add_argument("--who", choices=["deniz", "alp", "final"], required=True)
+    commands.add_parser("agreement", help="Annotator agreement, Cohen's kappa and disagreements")
+    commands.add_parser("check-fma", help="List final-test artists that also appear in FMA-small")
     args = parser.parse_args()
     from .config import ensure_directories
     ensure_directories()
@@ -36,6 +46,29 @@ def main():
         from .models import predict_signal
         signal, _, _ = load_excerpt(args.file)
         print(json.dumps(predict_signal(signal, args.model), indent=2))
+    elif args.command == "import-songs":
+        from .batch import DEFAULT_SOURCE, import_songs
+        result = import_songs(args.folder, args.source or DEFAULT_SOURCE)
+        print(f"Added {len(result['added'])} songs.")
+        for line in result["skipped"]:
+            print("Skipped " + line)
+        print(f"{len(result['not_imported_yet'])} listed songs are not imported yet.")
+    elif args.command == "export-excerpts":
+        from .batch import export_excerpts
+        print(f"Wrote {export_excerpts(args.folder)} excerpts and labels-template.csv to {args.folder}")
+    elif args.command == "import-labels":
+        from .batch import import_labels
+        try:
+            print(f"Saved {import_labels(args.file, args.who)} labels for {args.who}.")
+        except ValueError as error:
+            raise SystemExit(str(error))
+    elif args.command == "agreement":
+        from .batch import agreement
+        print(json.dumps(agreement(), indent=2))
+    elif args.command == "check-fma":
+        from .batch import fma_overlap
+        overlap = fma_overlap()
+        print("\n".join(overlap) if overlap else "No final-test artist appears in FMA-small.")
 
 
 if __name__ == "__main__":

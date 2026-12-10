@@ -1,16 +1,16 @@
 # Shuffled listening order
 
-Use this sheet to find the recordings in **Song library**. S001–S160 are collection IDs. Each teammate picks their own name under **Annotating as**, listens to the same saved 30-second excerpt, and enters their own genre in the app. Keep source tags and model predictions out of the labeling session.
+Song numbers are already shuffled across genres, so labeling in number order keeps the genre groups mixed. The `export-excerpts` command in the [user guide](user-guide.md) writes each song's exact 30-second excerpt as `S###.mp3` plus a blank label sheet. Each teammate labels every excerpt on their own sheet, without looking at the other's sheet, the genre headings in the song list or any model prediction.
 
 | ID | Artist | Recording |
 | --- | --- | --- |
 | S001 | Ryuichi Sakamoto | Merry Christmas Mr. Lawrence |
-| S002 | The Chemical Brothers | Galvanize (feat. Q-Tip) |
+| S002 | Jeff Mills | The Bells |
 | S003 | Joe Hisaishi | One Summer's Day |
 | S004 | The Rolling Stones | Gimme Shelter (Mono) |
 | S005 | Arctic Monkeys | Do I Wanna Know? |
 | S006 | Toots & The Maytals | Pressure Drop |
-| S007 | Portishead | Machine Gun |
+| S007 | Pierre Schaeffer | Étude aux chemins de fer |
 | S008 | Madonna | Like a Prayer |
 | S009 | The Strokes | Reptilia |
 | S010 | Olivia Rodrigo | drivers license |
@@ -37,11 +37,11 @@ Use this sheet to find the recordings in **Song library**. S001–S160 are colle
 | S031 | LL COOL J | Mama Said Knock You Out |
 | S032 | Gordon Lightfoot | If You Could Read My Mind |
 | S033 | Fatboy Slim | Right Here, Right Now |
-| S034 | The Velvet Underground | The Gift |
+| S034 | Lou Reed | Metal Machine Music, Pt. 1 |
 | S035 | George Winston | Thanksgiving |
 | S036 | Soundgarden | Black Hole Sun |
 | S037 | Nick Drake | Pink Moon |
-| S038 | 2Pac | Changes (feat. Talent) |
+| S038 | Nujabes | Aruarian Dance |
 | S039 | The Killers | Mr. Brightside |
 | S040 | Foo Fighters | Everlong |
 | S041 | Gipsy Kings | Bamboleo |
@@ -67,30 +67,30 @@ Use this sheet to find the recordings in **Song library**. S001–S160 are colle
 | S061 | Lorde | Royals |
 | S062 | Vangelis | Chariots of Fire (Titles) |
 | S063 | Dua Lipa | Levitating |
-| S064 | The Cranberries | Zombie (2025 Remastered) |
+| S064 | The Cranberries | Zombie (original 1994 version) |
 | S065 | The Weeknd | Blinding Lights |
 | S066 | Yann Tiersen | Comptine d'un autre été, l'après-midi |
 | S067 | AC/DC | Back In Black |
-| S068 | Radiohead | Fitter Happier |
+| S068 | Edgard Varèse | Poème électronique |
 | S069 | Michael Giacchino | Married Life |
 | S070 | Travis Scott | SICKO MODE |
 | S071 | The Lumineers | Ho Hey |
-| S072 | Linkin Park | In the End |
+| S072 | Pearl Jam | Alive |
 | S073 | Pink Floyd | Several Species of Small Furry Animals Gathered Together In a Cave and Grooving with a Pict |
 | S074 | Gustavo Santaolalla | The Last of Us |
 | S075 | Nirvana | Smells Like Teen Spirit |
 | S076 | Bon Iver | Skinny Love |
 | S077 | Joan Baez | Diamonds And Rust |
 | S078 | John Williams | The Imperial March (Darth Vader's Theme) |
-| S079 | Paco de Lucía | Entre Dos Aguas |
-| S080 | Antônio Carlos Jobim | Wave |
+| S079 | Khaled | Didi |
+| S080 | João Gilberto | Chega de Saudade |
 | S081 | ABBA | Dancing Queen |
 | S082 | Heart | Barracuda |
 | S083 | Leonard Cohen | Suzanne |
 | S084 | Guns N' Roses | Sweet Child O' Mine |
 | S085 | Chappell Roan | Good Luck, Babe! |
 | S086 | Billie Eilish | bad guy |
-| S087 | Tom Waits | What's He Building? |
+| S087 | Diamanda Galás | Wild Women with Steak Knives |
 | S088 | Buena Vista Social Club | Chan Chan |
 | S089 | J. Cole | No Role Modelz |
 | S090 | Eric Prydz | Pjanoo (Club Mix) |
@@ -145,7 +145,7 @@ Use this sheet to find the recordings in **Song library**. S001–S160 are colle
 | S139 | Harry Styles | As It Was |
 | S140 | Yanni | One Man's Dream |
 | S141 | Kendrick Lamar | HUMBLE. |
-| S142 | David Bowie | Warszawa |
+| S142 | Karlheinz Stockhausen | Gesang der Jünglinge |
 | S143 | Pendulum | Watercolour |
 | S144 | Run-DMC | It's Tricky |
 | S145 | Angélique Kidjo | Agolo |

@@ -89,15 +89,46 @@ Use one master collection for the team. The two annotator names are local roles,
 
 Important boundaries: Instrumental does not mean every song without singing; International does not mean every non-English song; Experimental is not a catch-all for unfamiliar music. Establish examples and exclusions during the pilot, before seeing test predictions. Changing an excerpt clears its annotations because it changes the audio being labeled.
 
-## 6. Final evaluation
+## 6. Batch import and labeling for the final test
+
+These commands handle every final-test song at once instead of adding and labeling them one by one in the app. Run them from the repository folder on the computer with the trained models. The song list is `data/manifests/test-songs.csv`; see the [song list](test-song-candidates.md) for who collects what.
+
+1. Put every final-test file in one folder. Start each file name with its song number, for example `S152.mp3` or `S152 Daft Punk - Around the World.mp3`.
+2. Import them all as final-test songs:
+   ```powershell
+   .venv/Scripts/python.exe -m genre_detector.cli import-songs "C:\path\to\songs"
+   ```
+   Each song gets its artist and title from the list, a centered 30-second excerpt and a source note (change it with `--source "..."`). Files without a listed song number, duplicates and recordings shorter than 30 seconds are skipped with a reason. Running it again adds only new files and lists the songs still missing.
+3. Check the test artists against FMA-small. It should report no overlap:
+   ```powershell
+   .venv/Scripts/python.exe -m genre_detector.cli check-fma
+   ```
+4. Export the exact excerpts for listening:
+   ```powershell
+   .venv/Scripts/python.exe -m genre_detector.cli export-excerpts excerpts
+   ```
+   This writes `S###.mp3` clips of the same 30 seconds the models analyze, plus `labels-template.csv`. Share the folder with your teammate. Each of you copies the template (for example `labels-alp.csv`), listens to every clip in song-number order and fills in `genre` with one of the eight labels, plus optional `notes`. Song numbers are already shuffled across genres. Don't look at each other's sheet, the song list headings or any prediction until both sheets are done.
+5. Load both sheets:
+   ```powershell
+   .venv/Scripts/python.exe -m genre_detector.cli import-labels labels-deniz.csv --who deniz
+   .venv/Scripts/python.exe -m genre_detector.cli import-labels labels-alp.csv --who alp
+   ```
+   A sheet with an unknown song number or genre is rejected without changing anything. Capitalization, spaces and hyphens in genre names don't matter.
+6. Check agreement:
+   ```powershell
+   .venv/Scripts/python.exe -m genre_detector.cli agreement
+   ```
+   It prints percent agreement, Cohen's kappa and every disagreement. Listen to the disagreements together, write the agreed label for each in a sheet with `song` and `genre` columns, and load it with `--who final`. If no single label is defensible, move that song to **Pilot** in Song library and note why. Every final-test song needs a final label before freezing.
+
+## 7. Final evaluation
 
 Finish model and feature decisions using FMA validation and pilot material. Then collect and double-label the final test set. Every test record needs an artist, source, and resolved label. Include all eight genres.
 
-In **Experiments**, select at least two trained models and use **Freeze selected models & data**. This locks the test manifest and records model hashes. Run the final evaluation once the collection is ready. The evaluation checks for changed artifacts, retains failed predictions in the denominator, and compares the first two selected models using paired bootstrap samples grouped by artist. Select the baseline first and the proposed model second. Saved results live under `artifacts/runs/`.
+In **Experiments**, select at least two trained models and use **Freeze selected models & data**. This locks the test manifest and records model hashes. Run the final evaluation once the collection is ready. The evaluation checks for changed artifacts, retains failed predictions in the denominator, and compares the first two selected models using paired bootstrap samples grouped by artist. Select the baseline first and the proposed model second. The run scores every frozen test song in one job. Each model also gets 95% artist-bootstrap intervals for accuracy and macro F1, and every pair of selected models gets a paired comparison (`pairwise` in the exported results). Saved results live under `artifacts/runs/`.
 
 The app rejects moving a song already used for prediction into the final test. It checks exact duplicate files and known training-artist names, but the team must also review alternate spellings, covers, remixes, and near-duplicates manually. Approximately 80% external-test accuracy is a target, not a promised outcome.
 
-## 7. How it works and where things live
+## 8. How it works and where things live
 
 Audio -> mono 32 kHz / 30-second excerpt -> acoustic features or frozen audio embeddings -> training-fitted scaler -> KNN or MLP -> eight genre scores.
 
