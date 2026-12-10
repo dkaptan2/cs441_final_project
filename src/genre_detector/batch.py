@@ -82,8 +82,16 @@ def genre_key(text: str) -> str:
     return re.sub(r"[^a-z]", "", text.casefold())
 
 
+def read_sheet(path: Path) -> pd.DataFrame:
+    # Excel saves plain CSV in the Windows code page and CSV UTF-8 with a byte-order mark.
+    try:
+        return pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+    except UnicodeDecodeError:
+        return pd.read_csv(path, dtype=str, encoding="cp1252").fillna("")
+
+
 def import_labels(path: Path, who: str) -> int:
-    sheet = pd.read_csv(path, dtype=str).fillna("")
+    sheet = read_sheet(path)
     if "notes" not in sheet:
         sheet["notes"] = ""
     sheet = sheet[sheet["genre"].str.strip() != ""]

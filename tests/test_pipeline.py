@@ -240,6 +240,7 @@ def test_batch_import_labeling_and_agreement(tmp_path):
         batch.import_labels(tmp_path / "bad.csv", "alp")
     pd.DataFrame({"song": ["S001", "S002"], "genre": ["Rock", "Pop"]}).to_csv(tmp_path / "deniz.csv", index=False)
     pd.DataFrame({"song": ["S001", "s002"], "genre": ["rock", "electronic"], "notes": ["", "synth hook"]}).to_csv(tmp_path / "alp.csv", index=False)
+    (tmp_path / "deniz.csv").write_bytes("song,genre,notes\r\nS001,Rock,it\u2019s loud\r\nS002,Pop,\r\n".encode("cp1252"))
     assert batch.import_labels(tmp_path / "deniz.csv", "deniz") == 2
     batch.import_labels(tmp_path / "alp.csv", "alp")
     summary = batch.agreement()
